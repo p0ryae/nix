@@ -102,7 +102,7 @@ in
     dnsmasq
     packet
     helium
-    widevine-cdm
+    # widevine-cdm
     swtpm
     openconnect
     looking-glass-client

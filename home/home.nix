@@ -63,6 +63,7 @@ in
     noctalia = import ./programs/noctalia.nix;
     neovim = import ./programs/nvim.nix { inherit pkgs; };
     btop = import ./programs/btop.nix;
+    librewolf = import ./programs/librewolf.nix;
   };
 
   wayland.windowManager.sway = import ./programs/sway.nix { inherit pkgs lib; };
