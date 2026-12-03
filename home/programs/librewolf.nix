@@ -7,6 +7,14 @@
     "privacy.clearOnShutdown.cookies" = false;
     "network.cookie.lifetimePolicy" = 0;
   };
+  policies = {
+    ExtensionSettings = {
+      "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
+        install_url = "https://addons.mozilla.org/firefox/downloads/latest/bitwarden-password-manager/latest.xpi";
+        installation_mode = "force_installed";
+      };
+    };
+  };
   profiles.default = {
     name = "Default";
     search = {
@@ -26,6 +34,20 @@
                 }
               ];
             }
+            {
+              template = "https://www.google.com/complete/search";
+              params = [
+                {
+                  name = "client";
+                  value = "firefox";
+                }
+                {
+                  name = "q";
+                  value = "{searchTerms}";
+                }
+              ];
+              type = "application/x-suggestions+json";
+            }
           ];
           icon = "https://www.google.com/favicon.ico";
           definedAliases = [ "@g" ];
@@ -40,10 +62,8 @@
       "browser.urlbar.suggest.searches" = true;
       # "browser.tabs.drawInTitlebar" = true;
       "svg.context-properties.content.enabled" = true;
+      "general.autoScroll" = true;
+      "ui.key.menuAccessKeyFocuses" = false;
     };
-    # userChrome = ''
-    #   @import "firefox-gnome-theme/userChrome.css";
-    #   @import "firefox-gnome-theme/theme/colors/dark.css";
-    # '';
   };
 }

@@ -32,13 +32,6 @@ in
     };
 
     file = {
-      # "firefox-gnome-theme" = {
-      #   target = ".librewolf/default/chrome/firefox-gnome-theme";
-      #   source = fetchGit {
-      #     url = "https://github.com/rafaelmardojai/firefox-gnome-theme.git";
-      #     rev = "26f0620e3877b7ebe1f7388d33da9e015ddfa5ed";
-      #   };
-      # };
       ".config/nvim".source = mkMutableSymlink ../nvim;
     };
 

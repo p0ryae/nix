@@ -124,6 +124,7 @@ in
     valgrind
     wireshark
     wl-pick
+    epic-games-launcher
   ];
 
   environment.sessionVariables.WLR_RENDERER = "vulkan";
