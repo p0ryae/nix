@@ -75,8 +75,10 @@ in
       package = pkgs.adw-gtk3;
     };
     iconTheme = {
-      name = "Tela-circle-dark";
-      package = pkgs.tela-circle-icon-theme;
+      package = pkgs.tela-circle-icon-theme.override {
+        colorVariants = [ "blue" ];
+      };
+      name = "Tela-circle-blue-dark";
     };
     font = {
       name = "Inter Medium";
@@ -108,7 +110,7 @@ in
       enable = true;
       defaultApplications = {
         "inode/directory" = "org.gnome.Nautilus.desktop";
-        "application/pdf" = "helium.desktop";
+        "application/pdf" = "librewolf.desktop";
         "image/jpeg" = "swayimg.desktop";
         "image/png" = "swayimg.desktop";
         "image/gif" = "swayimg.desktop";
