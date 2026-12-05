@@ -8,9 +8,7 @@
     kernel.sysctl = {
       "net.ipv4.tcp_congestion_control" = "bbr";
       "net.core.default_qdisc" = "fq";
-      "vm.swappiness" = "1";
-      # filesystem dir and inode cache memory reclaim aggressiveness
-      "vm.vfs_cache_pressure" = "50";
+      "vm.swappiness" = "10";
     };
     tmp = {
       useTmpfs = true;
