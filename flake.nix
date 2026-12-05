@@ -47,6 +47,8 @@
       url = "github:daaboulex/mesa-git-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    cachyos.url = "github:xddxdd/nix-cachyos-kernel";
   };
 
   nixConfig = {
@@ -54,11 +56,13 @@
       "https://noctalia.cachix.org"
       "https://nixos-raspberrypi.cachix.org"
       "https://nix-community.cachix.org"
+      "https://cache.lantian.pub/lantian"
     ];
     extra-trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "nixos-raspberrypi.cachix.org-1:4iMO9LXa8BqhU+Rpg6LQKiGa2lsNh/j2oiYLNOQ5sPI="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
     ];
   };
 
@@ -100,6 +104,8 @@
             ./modules/workstation.nix
             ./modules/secure-boot.nix
             inputs.nix-index-database.nixosModules.default
+            inputs.cachyos.nixosModules.cachyos-eac
+            inputs.cachyos.nixosModules.epic-eac
             (mkHomeManager { inherit homeConfig; })
             { networking.hostName = hostname; }
           ]

@@ -26,27 +26,29 @@
   nixpkgs = {
     overlays = [
       inputs.mesa-git-nix.overlays.default
+      inputs.cachyos.overlays.pinned
     ];
     config.rocmSupport = true;
   };
 
   boot.kernelModules = [
-    "kvm-amd"
-    "kvmfr"
+    # "kvm-amd"
+    # "kvmfr"
     "vfio_pci"
     "vfio"
     "vfio_iommu_type1"
   ];
   boot.extraModulePackages = [
-    config.boot.kernelPackages.kvmfr
+    # config.boot.kernelPackages.kvmfr
     # (config.boot.kernelPackages.callPackage ./cpuid_fault_emulation { })
   ];
   boot.kernelParams = [
     "amdgpu.ppfeaturemask=0xffffffff"
     # "pcie_acs_override=downstream,multifunction"
-    "kvmfr.static_size_mb=64"
-    "iommu=pt"
-    "amd_iommu=on"
+    # "kvmfr.static_size_mb=64"
+    # "iommu=pt"
+    "iommu.passthrough=0"
+    "intel_iommu=on"
     "pcie_aspm=off"
     "pcie_port_pm=off"
     # "clearcpuid=umip"
@@ -106,4 +108,7 @@
       size = 16 * 1024;
     }
   ];
+
+  cachyos-eac.enable = true;
+  services.epic-eac.enable = true;
 }
