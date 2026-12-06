@@ -93,7 +93,7 @@
   services.thermald.enable = true;
 
   systemd.sleep.settings.Sleep = {
-    HibernateDelaySec = "2h";
+    HibernateDelaySec = "3h";
   };
 
   swapDevices = [
