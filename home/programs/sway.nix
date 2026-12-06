@@ -27,6 +27,7 @@
       output = {
         "*" = {
           adaptive_sync = "on";
+          render_bit_depth = "10";
         };
       };
       startup = [
