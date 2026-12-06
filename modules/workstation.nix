@@ -34,7 +34,9 @@ in
   nixpkgs = {
     config.allowUnfree = true;
     overlays = [
-      inputs.helium.overlays.default
+      (final: prev: {
+        epic-games-launcher = final.callPackage ./epic-games-launcher.nix { };
+      })
     ];
   };
 
@@ -101,7 +103,7 @@ in
     caligula
     dnsmasq
     packet
-    helium
+    # helium
     # widevine-cdm
     swtpm
     openconnect

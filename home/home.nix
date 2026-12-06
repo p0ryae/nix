@@ -35,11 +35,11 @@ in
       ".config/nvim".source = mkMutableSymlink ../nvim;
     };
 
-    activation.heliumWidevine = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      mkdir -p "${config.xdg.configHome}/net.imput.helium/WidevineCdm"
-      echo '{"Path":"${pkgs.widevine-cdm}/share/google/chrome/WidevineCdm/"}' \
-        > "${config.xdg.configHome}/net.imput.helium/WidevineCdm/latest-component-updated-widevine-cdm"
-    '';
+    # activation.heliumWidevine = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    #   mkdir -p "${config.xdg.configHome}/net.imput.helium/WidevineCdm"
+    #   echo '{"Path":"${pkgs.widevine-cdm}/share/google/chrome/WidevineCdm/"}' \
+    #     > "${config.xdg.configHome}/net.imput.helium/WidevineCdm/latest-component-updated-widevine-cdm"
+    # '';
   };
 
   programs = {

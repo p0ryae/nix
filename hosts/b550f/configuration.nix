@@ -27,6 +27,14 @@
     overlays = [
       inputs.mesa-git-nix.overlays.default
       inputs.cachyos.overlays.pinned
+      (final: prev: {
+        linux-firmware = prev.linux-firmware.overrideAttrs (old: {
+          postInstall = (old.postInstall or "") + ''
+            install -Dm444 ${./drivers/rtl8761b_mp_chip_bt40_fw_asic_rom_patch_new} \
+              $out/lib/firmware/rtl_bt/rtl8761bu_fw.bin
+          '';
+        });
+      })
     ];
     config.rocmSupport = true;
   };

@@ -39,10 +39,6 @@
 
     nix-gaming.url = "github:fufexan/nix-gaming";
     noctalia.url = "github:noctalia-dev/noctalia";
-    helium = {
-      url = "github:schembriaiden/helium-browser-nix-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     mesa-git-nix = {
       url = "github:daaboulex/mesa-git-nix";
       inputs.nixpkgs.follows = "nixpkgs";
