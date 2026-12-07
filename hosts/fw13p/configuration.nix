@@ -73,8 +73,8 @@
   services.fprintd.enable = true;
 
   services.logind.settings.Login = {
-    HandleLidSwitch = "suspend-then-hibernate";
-    HandleLidSwitchExternalPower = "suspend-then-hibernate";
+    HandleLidSwitch = "suspend";
+    HandleLidSwitchExternalPower = "suspend";
     HandleLidSwitchDocked = "ignore";
   };
 
@@ -96,12 +96,14 @@
     HibernateDelaySec = "3h";
   };
 
-  swapDevices = [
-    {
-      device = "/swapfile";
-      size = 32 * 1024;
-    }
-  ];
+  # swapDevices = [
+  #   {
+  #     device = "/swapfile";
+  #     size = 32 * 1024;
+  #   }
+  # ];
+
+  zramSwap.enable = lib.mkForce false;
 
   environment.systemPackages = with pkgs; [
     fw-ectool
