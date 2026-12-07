@@ -22,6 +22,8 @@ in
       "vm.dirty_ratio" = "10";
       # write dirty pages to disk when x% of system memory is dirty
       "vm.dirty_background_ratio" = "5";
+      # kernel reclaims dentries and inodes less aggressively
+      "vm.vfs_cache_pressure" = "50";
     };
     binfmt.emulatedSystems = [ "aarch64-linux" ];
   };
