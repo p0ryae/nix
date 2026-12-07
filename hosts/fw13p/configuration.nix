@@ -92,6 +92,13 @@
 
   services.thermald.enable = true;
 
+  services.pipewire = {
+    extraLv2Packages = [
+      pkgs.lsp-plugins
+      pkgs.calf
+    ];
+  };
+
   systemd.sleep.settings.Sleep = {
     HibernateDelaySec = "3h";
   };
@@ -129,12 +136,14 @@
         };
       };
 
-      services.easyeffects = {
-        enable = true;
-        extraPresets = {
-          stirlingsilver-preset = builtins.fromJSON (builtins.readFile ./easyeffects.json);
-        };
+      xdg.configFile = {
+        "pipewire/pipewire.conf.d/Dolby_Balanced.conf".source = ./dolby/Dolby_Balanced.conf;
+        "pipewire/pipewire.conf.d/Dolby_Balanced.irs".source = ./dolby/Dolby_Balanced.irs;
+        "wireplumber/wireplumber.conf.d/90-speaker-tuning-port.conf".source =
+          ./dolby/90-speaker-tuning-port.conf;
       };
+
+      xdg.dataFile."wireplumber/scripts/speaker-tuning-port.lua".source = ./dolby/speaker-tuning-port.lua;
     }
   ];
 }
