@@ -103,13 +103,6 @@
     HibernateDelaySec = "3h";
   };
 
-  # swapDevices = [
-  #   {
-  #     device = "/swapfile";
-  #     size = 32 * 1024;
-  #   }
-  # ];
-
   zramSwap.enable = lib.mkForce false;
 
   environment.systemPackages = with pkgs; [

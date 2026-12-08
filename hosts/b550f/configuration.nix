@@ -110,13 +110,6 @@
     }
   ];
 
-  swapDevices = [
-    {
-      device = "/swapfile";
-      size = 16 * 1024;
-    }
-  ];
-
   cachyos-eac.enable = true;
   services.epic-eac.enable = true;
 }
