@@ -125,6 +125,7 @@
         ];
         output."eDP-1" = {
           scale = "1.5";
+          adaptive_sync = "off";
           color_profile = lib.mkForce "icc ${./BOE0CB4.icm}";
         };
       };
