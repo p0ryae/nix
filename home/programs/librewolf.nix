@@ -64,6 +64,8 @@
       "svg.context-properties.content.enabled" = true;
       "general.autoScroll" = true;
       "ui.key.menuAccessKeyFocuses" = false;
+      "full-screen-api.warning.timeout" = 0;
+      "full-screen-api.warning.delay" = -1;
     };
   };
 }
