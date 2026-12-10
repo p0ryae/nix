@@ -17,68 +17,38 @@
         ];
 
         text = ''
-          output_vrr_whitelist=(
-            "DP-1"
-            "DP-2"
-            "eDP-1"
-            "eDP-2"
-          )
-
-          is_whitelisted() {
-            local candidate="$1"
-
-            for output in "''${output_vrr_whitelist[@]}"; do
-              [[ "$output" == "$candidate" ]] && return 0
-            done
-
-            return 1
-          }
+          output_vrr_whitelist='["DP-1","DP-2","eDP-1","eDP-2"]'
 
           update_vrr() {
-            local outputs_json
-            local tree_json
-
-            outputs_json=$(swaymsg -r -t get_outputs)
-            tree_json=$(swaymsg -r -t get_tree)
-
-            while IFS= read -r output; do
-              is_whitelisted "$output" || continue
-
-              local status
-              local fullscreen
-
-              status=$(jq -r \
-                --arg output "$output" \
-                '.[] | select(.name == $output) | .adaptive_sync_status' \
-                <<< "$outputs_json")
-
-              fullscreen=$(jq -r \
-                --arg output "$output" \
-                '[
-                  .[] 
-                  | select(.type == "output" and .name == $output)
-                  | ..
-                  | objects
-                  | select((.fullscreen_mode? // 0) > 0)
-                ] | length > 0' \
-                <<< "$tree_json")
-
+            local output status fullscreen
+            while read -r output status fullscreen; do
               if [[ "$fullscreen" == "true" && "$status" == "disabled" ]]; then
-                swaymsg output "$output" adaptive_sync on
+                swaymsg output "$output" adaptive_sync on >/dev/null || true
               elif [[ "$fullscreen" == "false" && "$status" == "enabled" ]]; then
-                swaymsg output "$output" adaptive_sync off
+                swaymsg output "$output" adaptive_sync off >/dev/null || true
               fi
-
-            done < <(jq -r '.[].name' <<< "$outputs_json")
+            done < <(swaymsg -r -t get_tree | jq -r --argjson wl "$output_vrr_whitelist" '
+              .nodes[]
+              | select(.type == "output" and (.name as $n | any($wl[]; . == $n)))
+              | .current_workspace as $ws
+              | [ .name,
+                  .adaptive_sync_status,
+                  ([ .nodes[]
+                     | select(.type == "workspace" and .name == $ws)
+                     | .. | objects
+                     | select(.type == "con" or .type == "floating_con")
+                     | select(.fullscreen_mode > 0)
+                     | select(.visible // true)
+                   ] | length > 0)
+                ] | @tsv')
           }
 
-          # Establish the initial state
           update_vrr
 
-          # React to window and workspace changes
           swaymsg -t subscribe -m '[ "window", "workspace" ]' |
+            jq --unbuffered -r 'select(.change | IN("title", "mark", "urgent") | not) | .change' |
             while IFS= read -r _; do
-              sleep 0.1
+              while IFS= read -r -t 0.1 _; do :; done
               update_vrr
             done
         '';
