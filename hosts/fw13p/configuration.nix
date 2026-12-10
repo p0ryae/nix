@@ -23,6 +23,7 @@
   boot.kernelParams = [
     "nvme.noacpi=1"
     "hibernate.compressor=lz4"
+    "xe.psr_safest_params=1"
   ];
   boot.initrd.luks.devices."cryptroot".crypttabExtraOpts = [
     "tpm2-device=auto"
@@ -121,7 +122,7 @@
     {
       wayland.windowManager.sway.config = {
         startup = [
-          { command = "${pkgs.wl-gammactl}/bin/wl-gammactl -c 1.0 -b 1.0 -g 0.85"; }
+          { command = "${pkgs.wl-gammactl}/bin/wl-gammactl -c 1.0 -b 1.0 -g 0.8"; }
         ];
 
         output = {
