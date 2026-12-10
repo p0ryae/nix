@@ -128,6 +128,7 @@
         output = {
           "eDP-1" = {
             scale = "1.5";
+            color_profile = lib.mkForce "icc ${./BOE0CB4.icm}";
           };
         };
       };
