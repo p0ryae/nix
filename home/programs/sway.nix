@@ -7,6 +7,82 @@
     let
       modifier = "Mod4";
       ipc = "noctalia msg";
+
+      vrrFullscreen = pkgs.writeShellApplication {
+        name = "sway-vrr-fullscreen";
+
+        runtimeInputs = [
+          pkgs.jq
+          pkgs.sway
+        ];
+
+        text = ''
+          output_vrr_whitelist=(
+            "DP-1"
+            "DP-2"
+            "eDP-1"
+            "eDP-2"
+          )
+
+          is_whitelisted() {
+            local candidate="$1"
+
+            for output in "''${output_vrr_whitelist[@]}"; do
+              [[ "$output" == "$candidate" ]] && return 0
+            done
+
+            return 1
+          }
+
+          update_vrr() {
+            local outputs_json
+            local tree_json
+
+            outputs_json=$(swaymsg -r -t get_outputs)
+            tree_json=$(swaymsg -r -t get_tree)
+
+            while IFS= read -r output; do
+              is_whitelisted "$output" || continue
+
+              local status
+              local fullscreen
+
+              status=$(jq -r \
+                --arg output "$output" \
+                '.[] | select(.name == $output) | .adaptive_sync_status' \
+                <<< "$outputs_json")
+
+              fullscreen=$(jq -r \
+                --arg output "$output" \
+                '[
+                  .[] 
+                  | select(.type == "output" and .name == $output)
+                  | ..
+                  | objects
+                  | select((.fullscreen_mode? // 0) > 0)
+                ] | length > 0' \
+                <<< "$tree_json")
+
+              if [[ "$fullscreen" == "true" && "$status" == "disabled" ]]; then
+                swaymsg output "$output" adaptive_sync on
+              elif [[ "$fullscreen" == "false" && "$status" == "enabled" ]]; then
+                swaymsg output "$output" adaptive_sync off
+              fi
+
+            done < <(jq -r '.[].name' <<< "$outputs_json")
+          }
+
+          # Establish the initial state
+          update_vrr
+
+          # React to window and workspace changes
+          swaymsg -t subscribe -m '[ "window", "workspace" ]' |
+            while IFS= read -r _; do
+              sleep 0.1
+              update_vrr
+            done
+        '';
+      };
     in
     {
       modifier = modifier;
@@ -26,18 +102,22 @@
       };
       output = {
         "*" = {
-          adaptive_sync = "on";
+          adaptive_sync = "off";
           render_bit_depth = "10";
         };
       };
       startup = [
-        { command = "autotiling-rs"; }
+        { command = "${pkgs.autotiling-rs}/bin/autotiling-rs"; }
         { command = "${pkgs.sway-audio-idle-inhibit}/bin/sway-audio-idle-inhibit"; }
         { command = "noctalia"; }
         {
           command = "${pkgs.gnome-keyring}/bin/gnome-keyring-daemon --start --foreground --components=secrets";
         }
         { command = "${pkgs.swayidle}/bin/swayidle -w"; }
+
+        {
+          command = "${vrrFullscreen}/bin/sway-vrr-fullscreen";
+        }
       ];
       gaps = {
         inner = 10;
@@ -105,12 +185,6 @@
             command = "floating enable";
             criteria = {
               class = "lazap";
-            };
-          }
-          {
-            command = "floating enable";
-            criteria = {
-              app_id = "me.kavishdevar.librepods";
             };
           }
           {

@@ -123,11 +123,6 @@
         startup = [
           { command = "${pkgs.wl-gammactl}/bin/wl-gammactl -c 1.0 -b 1.0 -g 0.85"; }
         ];
-        output."eDP-1" = {
-          scale = "1.5";
-          adaptive_sync = "off";
-          color_profile = lib.mkForce "icc ${./BOE0CB4.icm}";
-        };
       };
 
       xdg.configFile = {

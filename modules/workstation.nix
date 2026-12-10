@@ -75,7 +75,6 @@ in
   environment.systemPackages = with pkgs; [
     sway
     sway-audio-idle-inhibit
-    autotiling-rs
     colord
     grim
     slurp
