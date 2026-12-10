@@ -123,6 +123,12 @@
         startup = [
           { command = "${pkgs.wl-gammactl}/bin/wl-gammactl -c 1.0 -b 1.0 -g 0.85"; }
         ];
+
+        output = {
+          "eDP-1" = {
+            scale = "1.5";
+          };
+        };
       };
 
       xdg.configFile = {
