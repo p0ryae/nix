@@ -52,6 +52,7 @@
   ];
   boot.kernelParams = [
     "amdgpu.ppfeaturemask=0xffffffff"
+    "zswap.enabled=0"
     # "pcie_acs_override=downstream,multifunction"
     # "kvmfr.static_size_mb=64"
     # "iommu=pt"

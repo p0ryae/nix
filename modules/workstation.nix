@@ -130,7 +130,9 @@ in
     epic-games-launcher
   ];
 
-  environment.sessionVariables.WLR_RENDERER = "vulkan";
+  environment.sessionVariables = {
+    WLR_RENDERER = "vulkan";
+  };
 
   programs = {
     sway.enable = true;

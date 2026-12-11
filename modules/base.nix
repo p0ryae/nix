@@ -8,7 +8,7 @@
     kernel.sysctl = {
       "net.ipv4.tcp_congestion_control" = "bbr";
       "net.core.default_qdisc" = "fq";
-      "vm.swappiness" = "10";
+      "vm.swappiness" = "150";
     };
     tmp = {
       useTmpfs = true;
@@ -43,7 +43,7 @@
   zramSwap = {
     enable = true;
     algorithm = "zstd";
-    memoryPercent = 50;
+    memoryPercent = 100;
     priority = 100;
   };
 

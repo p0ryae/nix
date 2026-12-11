@@ -77,7 +77,7 @@
       "/opt/authentik/custom-templates:/templates"
     ];
     environment = {
-      AUTHENTIK_REDIS__HOST = "authentik_redis";
+      AUTHENTIK_REDIS__HOST = "authentik-redis";
       AUTHENTIK_POSTGRESQL__HOST = "authentik-postgres";
       AUTHENTIK_POSTGRESQL__USER = "authentik";
       AUTHENTIK_POSTGRESQL__NAME = "authentik";
